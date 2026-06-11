@@ -1,0 +1,3 @@
+$ python scripts/analysis/build_serving_frontier_report.py --background-run experiments/runs/final/final_serving_001/cpu/frontier/background_ogbl10k --event-run experiments/runs/final/final_serving_001/cpu/frontier/event_b50_ogbl10k --out-dir experiments/runs/final/final_serving_001/analysis/serving_frontier --background-min-factor-agreement 0.99 --event-min-agreement 0.80
+
+wrote serving frontier report to experiments/runs/final/final_serving_001/analysis/serving_frontier

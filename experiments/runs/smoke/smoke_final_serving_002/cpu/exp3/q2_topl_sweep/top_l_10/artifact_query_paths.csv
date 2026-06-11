@@ -1,0 +1,3 @@
+﻿section,num_nodes,path,comparator_path,num_seeds,q2_recall_at_k_mean,q2_factor_fidelity_at_k_mean,mean_latency_ms_mean,latency_p95_ms_mean,speedup_vs_group_scan_mean,q2_speedup_vs_scan_mean,q2_speedup_vs_scan_median,index_storage_ratio_mean
+speed_path,120,scan_factor_only,scan_factor_only,1,0.16,1.0,0.018104910850524902,0.02146530896425248,1.0,1.0,1.0,0.0
+speed_path,120,materialized_index,scan_factor_only,1,0.16,1.0,0.005020573735237122,0.005020573735237122,3.606143800549084,3.606143800549084,3.606143800549084,0.4944579504717953

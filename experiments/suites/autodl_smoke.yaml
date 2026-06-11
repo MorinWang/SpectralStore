@@ -1,0 +1,63 @@
+name: autodl_smoke
+output_root: experiments/runs/autodl_smoke
+python: python
+
+tasks:
+  - id: data_check
+    command:
+      - python
+      - scripts/data/prepare_artifact_data.py
+      - --check-only
+    output_subdir: data_check
+    tags: [smoke, preflight, data, cpu, machine:cpu]
+    ram_gib: 1
+    ram_hard_gib: 2
+
+  - id: q2_serving_bitcoin_alpha_smoke
+    script: scripts/exp3/run_query_benchmark.py
+    config: experiments/configs/exp3/query_benchmark_bitcoin_alpha.yaml
+    output_subdir: cpu/exp3/q2_serving/bitcoin_alpha
+    tags: [smoke, q2_serving, real, bitcoin_alpha, cpu, machine:cpu]
+    ram_gib: 1
+    ram_hard_gib: 3
+    set:
+      - random_seed=2026
+      - dataset.max_nodes=120
+      - compressor.rank=3
+      - compressor.robust_iterations=1
+      - baselines.include_raw_materialized_top10=true
+      - materialized_index.top_l=10
+      - workload.num_q1=0
+      - workload.num_q2=20
+      - workload.num_q3=0
+      - workload.num_q4=0
+      - query_paths.q1=[]
+      - query_paths.q2=[raw_materialized_top10,scan_factor_only,exact_index,materialized_index]
+      - query_paths.q4=[]
+      - timing.q2_batch_warmup_runs=1
+      - timing.q2_batch_repeats=1
+    args: [--save-q2-latency-samples, --inherit-compressor-seed]
+
+  - id: q2_topl_sweep_smoke
+    script: scripts/diagnostics/run_query_topl_sweep.py
+    config: experiments/configs/smoke/exp3/query_topl_sweep_smoke.yaml
+    output_subdir: cpu/exp3/q2_topl_sweep
+    tags: [smoke, q2_topl, parameter, synthetic, cpu, machine:cpu]
+    ram_gib: 2
+    ram_hard_gib: 4
+
+  - id: q5_threshold_sweep_smoke
+    script: scripts/exp4_v2/run_residual_query_robustness.py
+    config: experiments/configs/smoke/exp4_v2/q5_threshold_sweep_smoke.yaml
+    output_subdir: cpu/exp4_v2/q5_threshold_sweep
+    tags: [smoke, q5_threshold, synthetic, cpu, machine:cpu]
+    ram_gib: 2
+    ram_hard_gib: 4
+
+  - id: exp6_scalability_smoke
+    script: scripts/exp6/run_scalability.py
+    config: experiments/configs/smoke/exp6/scalability_smoke.yaml
+    output_subdir: cpu/exp6/scalability
+    tags: [smoke, exp6, synthetic, cpu, machine:cpu]
+    ram_gib: 2
+    ram_hard_gib: 4

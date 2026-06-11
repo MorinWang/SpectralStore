@@ -1,0 +1,5 @@
+num_nodes,query,path,num_seeds,mean_latency_ms_mean,mean_latency_ms_std,latency_p95_ms_mean,index_build_seconds_mean,index_bytes_mean,speedup_vs_scan_mean,q3_nmi_mean,q4_rmse_vs_scan_mean,q4_max_abs_error_vs_scan_mean
+120,Q3,community_cached,1,10.927860159426928,0.0,31.65643773972987,0.0,0.0,1.0,1.0,nan,nan
+120,Q3,community_inverted_index,1,0.023387372493743896,0.0,0.03040637820959091,0.05427971109747887,4972.0,467.2547188595094,1.0,nan,nan
+120,Q4,temporal_bplus_index,1,0.037276651710271835,0.0,0.06777066737413405,0.00010527297854423523,6664.0,0.510686937077613,nan,1.940206975833582e-17,5.551115123125783e-17
+120,Q4,trend_scan_factor,1,0.01903669908642769,0.0,0.0376785174012184,0.0,0.0,1.0,nan,0.0,0.0

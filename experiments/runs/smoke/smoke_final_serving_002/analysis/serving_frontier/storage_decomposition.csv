@@ -1,0 +1,7 @@
+component,bytes,vs_raw_sparse_ratio
+raw_sparse_footprint,64288.0,1.0
+factor_backbone_only,7520.0,0.11697361871577899
+residual_layer,29420.0,0.4576281732205077
+exact_index,2880.0,0.04479840716774515
+materialized_top_l,326400.0,5.07715281234445
+full_serving_state,36940.0,0.5746017919362867

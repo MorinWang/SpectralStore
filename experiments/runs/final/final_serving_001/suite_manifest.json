@@ -1,0 +1,33 @@
+{
+  "suite": "artifact_package_final_serving_cpu",
+  "suite_path": "experiments/suites/artifact_package_final_serving_cpu.yaml",
+  "run_id": "final_serving_001",
+  "run_root": "experiments/runs/final/final_serving_001",
+  "created_at": "2026-06-10T11:55:06",
+  "dry_run": false,
+  "workers": 2,
+  "threads_per_job": 20,
+  "ram_limit_gib": 320.0,
+  "strict_resources": false,
+  "memory_sample_interval": 0.25,
+  "final_results_root": "experiments/results/artifact_final/final_serving_001",
+  "package_out": "experiments/artifact_package_repro/final_serving_001",
+  "host": "artifact-runner",
+  "platform": "Linux-5.15.0-113-generic-x86_64-with-glibc2.35",
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "selected_tasks": [
+    "q2_serving_bitcoin_alpha",
+    "q2_serving_bitcoin_otc",
+    "q2_serving_enron",
+    "q2_serving_ogbl_collab",
+    "q2_topl_sweep",
+    "q3_controlled_community",
+    "q5_threshold_sweep",
+    "frontier_background_ogbl10k",
+    "frontier_event_b50_ogbl10k",
+    "q2_uncertainty",
+    "frontier_report",
+    "build_package"
+  ],
+  "skipped_tasks": []
+}

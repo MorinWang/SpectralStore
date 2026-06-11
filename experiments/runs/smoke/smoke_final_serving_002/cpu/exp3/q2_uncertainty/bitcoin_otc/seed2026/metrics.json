@@ -1,0 +1,212 @@
+{
+  "config": {
+    "output_dir": "experiments/runs/manual/exp3/query_benchmark_bitcoin_otc",
+    "random_seed": 2026,
+    "methods": [
+      "spectralstore_unified"
+    ],
+    "dataset": {
+      "kind": "bitcoin_otc",
+      "raw_path": "data/raw/soc-sign-bitcoinotc.csv.gz",
+      "max_nodes": 1000,
+      "normalize_ratings": true
+    },
+    "compressor": {
+      "rank": 3,
+      "random_seed": 2026,
+      "robust_iterations": 2,
+      "residual_threshold_mode": "quantile",
+      "residual_quantile": 0.997,
+      "residual_threshold_scale": 1.0,
+      "residual_storage_format": "temporal_coo",
+      "storage_gate_action": "diagnostic",
+      "max_sparse_ratio": 1.0,
+      "factor_storage_dtype_bytes": 4,
+      "rank_selection_mode": "fixed"
+    },
+    "baselines": {
+      "include_raw_sparse": true,
+      "include_raw_materialized_top10": false
+    },
+    "workload": {
+      "num_q1": 0,
+      "num_q2": 20,
+      "num_q3": 0,
+      "num_q4": 0,
+      "q2_k": 10,
+      "q4_window": 5,
+      "q5_threshold": 0.0
+    },
+    "query": {
+      "residual_rerank_multiplier": 4
+    },
+    "timing": {
+      "q2_batch_warmup_runs": 1,
+      "q2_batch_repeats": 1
+    },
+    "query_paths": {
+      "q1": [],
+      "q2": [
+        "scan_factor_only",
+        "exact_index",
+        "ann_index",
+        "pq_index",
+        "ivfpq_index",
+        "materialized_index",
+        "exact_index_residual_rerank"
+      ],
+      "q4": []
+    },
+    "ann_index": {
+      "projection_dim": 4,
+      "candidate_multiplier": 6
+    },
+    "pq_index": {
+      "num_subspaces": 2,
+      "codewords_per_subspace": 16,
+      "candidate_multiplier": 6
+    },
+    "ivfpq_index": {
+      "nlist": 32,
+      "nprobe": 4,
+      "num_subspaces": 2,
+      "codewords_per_subspace": 16,
+      "candidate_multiplier": 6
+    },
+    "materialized_index": {
+      "top_l": 10
+    }
+  },
+  "num_rows": 12,
+  "queries": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5"
+  ],
+  "methods": [
+    "raw_sparse",
+    "spectralstore_unified"
+  ],
+  "best_latency_by_query": {
+    "Q2": {
+      "method": "spectralstore_unified",
+      "path": "materialized_index",
+      "mean_latency_ms": 0.005017779767513275,
+      "latency_p95_ms": 0.005017779767513275
+    },
+    "Q5": {
+      "method": "spectralstore_unified",
+      "path": "residual_threshold_0",
+      "mean_latency_ms": 2.276496340831121,
+      "latency_p95_ms": 3.0946228653192516
+    }
+  },
+  "q2_paths": [
+    {
+      "method": "raw_sparse",
+      "path": "raw_sparse_row_scan",
+      "mean_latency_ms": 0.06682313978672028,
+      "latency_p95_ms": 0.07638838142156605,
+      "q2_recall_at_k": 1.0,
+      "q2_factor_fidelity_at_k": NaN,
+      "q2_event_fidelity_at_k": NaN,
+      "q2_speedup_vs_scan": 1.0,
+      "index_build_seconds": 0.0,
+      "index_bytes": 0,
+      "index_storage_ratio": 0.0
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "scan_factor_only",
+      "mean_latency_ms": 0.02770349383354187,
+      "latency_p95_ms": 0.04274528473615649,
+      "q2_recall_at_k": 0.05,
+      "q2_factor_fidelity_at_k": 1.0,
+      "q2_event_fidelity_at_k": 0.9200000000000002,
+      "q2_speedup_vs_scan": 1.0,
+      "index_build_seconds": 0.0,
+      "index_bytes": 0,
+      "index_storage_ratio": 0.0
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "exact_index",
+      "mean_latency_ms": 0.042768754065036774,
+      "latency_p95_ms": 0.042768754065036774,
+      "q2_recall_at_k": 0.05,
+      "q2_factor_fidelity_at_k": 1.0,
+      "q2_event_fidelity_at_k": 0.9200000000000002,
+      "q2_speedup_vs_scan": 0.6477507806613737,
+      "index_build_seconds": 3.166869282722473e-05,
+      "index_bytes": 24000,
+      "index_storage_ratio": 0.050641885903831056
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "ann_index",
+      "mean_latency_ms": 0.035959482192993164,
+      "latency_p95_ms": 0.035959482192993164,
+      "q2_recall_at_k": 0.05,
+      "q2_factor_fidelity_at_k": 0.9799999999999999,
+      "q2_event_fidelity_at_k": 0.9099999999999999,
+      "q2_speedup_vs_scan": 0.7704085861097298,
+      "index_build_seconds": 0.00037486106157302856,
+      "index_bytes": 48072,
+      "index_storage_ratio": 0.1014356974653736
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "pq_index",
+      "mean_latency_ms": 0.053406693041324615,
+      "latency_p95_ms": 0.053406693041324615,
+      "q2_recall_at_k": 0.05,
+      "q2_factor_fidelity_at_k": 0.915,
+      "q2_event_fidelity_at_k": 0.85,
+      "q2_speedup_vs_scan": 0.5187270032260877,
+      "index_build_seconds": 0.06336689740419388,
+      "index_bytes": 4204,
+      "index_storage_ratio": 0.00887077034748774
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "ivfpq_index",
+      "mean_latency_ms": 0.06743203848600388,
+      "latency_p95_ms": 0.06743203848600388,
+      "q2_recall_at_k": 0.0,
+      "q2_factor_fidelity_at_k": 0.62,
+      "q2_event_fidelity_at_k": 0.58,
+      "q2_speedup_vs_scan": 0.4108357756275154,
+      "index_build_seconds": 0.07812221720814705,
+      "index_bytes": 12852,
+      "index_storage_ratio": 0.02711872990150153
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "materialized_index",
+      "mean_latency_ms": 0.005017779767513275,
+      "latency_p95_ms": 0.005017779767513275,
+      "q2_recall_at_k": 0.05,
+      "q2_factor_fidelity_at_k": 1.0,
+      "q2_event_fidelity_at_k": 0.9200000000000002,
+      "q2_speedup_vs_scan": 5.521066112327852,
+      "index_build_seconds": 0.5598234757781029,
+      "index_bytes": 5040000,
+      "index_storage_ratio": 10.634796039804522
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "exact_index_residual_rerank",
+      "mean_latency_ms": 0.603342242538929,
+      "latency_p95_ms": 0.603342242538929,
+      "q2_recall_at_k": 0.06,
+      "q2_factor_fidelity_at_k": 0.9200000000000002,
+      "q2_event_fidelity_at_k": 1.0,
+      "q2_speedup_vs_scan": 0.04591671505870796,
+      "index_build_seconds": 3.166869282722473e-05,
+      "index_bytes": 24000,
+      "index_storage_ratio": 0.050641885903831056
+    }
+  ]
+}

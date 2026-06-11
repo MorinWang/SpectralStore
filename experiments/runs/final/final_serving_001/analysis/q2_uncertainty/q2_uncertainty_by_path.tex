@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Q2 latency uncertainty across seeds. Intervals are 95\% confidence intervals over seed-level mean latencies; storage is reported in the main Q2 serving table.}
+\label{tab:q2-uncertainty}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Dataset & Path & Seeds & Mean ms (95\% CI) & Factor fidelity@10 & Observed recall@10 \\
+\midrule
+bitcoin\_alpha & Raw sparse & 10 & 0.0829 [0.0727, 0.0930] & - & 1.000 \\
+bitcoin\_alpha & Factor scan & 10 & 0.1063 [0.0939, 0.1187] & 1.000 & 0.008 \\
+bitcoin\_alpha & Exact index & 10 & 0.0157 [0.0143, 0.0170] & 1.000 & 0.008 \\
+bitcoin\_alpha & Materialized Top-L=10 & 10 & 0.0062 [0.0054, 0.0070] & 1.000 & 0.008 \\
+bitcoin\_otc & Raw sparse & 10 & 0.0867 [0.0710, 0.1024] & - & 1.000 \\
+bitcoin\_otc & Factor scan & 10 & 0.0635 [0.0301, 0.0970] & 1.000 & 0.021 \\
+bitcoin\_otc & Exact index & 10 & 0.0150 [0.0132, 0.0168] & 1.000 & 0.021 \\
+bitcoin\_otc & Materialized Top-L=10 & 10 & 0.0054 [0.0051, 0.0057] & 1.000 & 0.021 \\
+enron\_temporal & Raw sparse & 10 & 0.1296 [0.1178, 0.1415] & - & 1.000 \\
+enron\_temporal & Factor scan & 10 & 0.1574 [0.1220, 0.1928] & 1.000 & 0.951 \\
+enron\_temporal & Exact index & 10 & 0.0895 [0.0845, 0.0944] & 1.000 & 0.951 \\
+enron\_temporal & Materialized Top-L=10 & 10 & 0.0057 [0.0049, 0.0065] & 1.000 & 0.951 \\
+ogbl\_collab & Raw sparse & 10 & 0.1230 [0.1055, 0.1406] & - & 1.000 \\
+ogbl\_collab & Factor scan & 10 & 0.0310 [0.0303, 0.0317] & 1.000 & 0.019 \\
+ogbl\_collab & Exact index & 10 & 0.0222 [0.0217, 0.0228] & 1.000 & 0.019 \\
+ogbl\_collab & Materialized Top-L=10 & 10 & 0.0052 [0.0051, 0.0053] & 1.000 & 0.019 \\
+\bottomrule
+\end{tabular}
+\end{table*}

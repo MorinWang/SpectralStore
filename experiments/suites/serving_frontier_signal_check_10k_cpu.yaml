@@ -1,0 +1,46 @@
+name: serving_frontier_signal_check_10k_cpu
+output_root: experiments/runs/pilot
+python: python
+
+tasks:
+  - id: frontier_background_ogbl10k
+    script: scripts/exp3/run_query_benchmark.py
+    config: experiments/configs/pilot/serving_frontier_background_ogbl10k.yaml
+    output_subdir: cpu/frontier/background_ogbl10k
+    tags: [pilot, frontier, background, ann, cpu, machine:cpu, needs:ogb]
+    ram_gib: 220
+    ram_hard_gib: 320
+    args: [--save-q2-latency-samples, --inherit-compressor-seed]
+
+  - id: frontier_event_b50_ogbl10k
+    script: scripts/exp3/run_query_benchmark.py
+    config: experiments/configs/pilot/serving_frontier_event_ogbl10k.yaml
+    output_subdir: cpu/frontier/event_b50_ogbl10k
+    tags: [pilot, frontier, event, residual, cpu, machine:cpu, needs:ogb]
+    ram_gib: 220
+    ram_hard_gib: 320
+    set:
+      - query.residual_rerank_multiplier=5
+    args: [--save-q2-latency-samples, --inherit-compressor-seed]
+
+  - id: frontier_report
+    command:
+      - python
+      - scripts/analysis/build_serving_frontier_report.py
+      - --background-run
+      - "{run_root}/cpu/frontier/background_ogbl10k"
+      - --event-run
+      - "{run_root}/cpu/frontier/event_b50_ogbl10k"
+      - --out-dir
+      - "{run_root}/analysis/serving_frontier"
+      - --background-min-factor-agreement
+      - "0.99"
+      - --event-min-agreement
+      - "0.80"
+    depends_on:
+      - frontier_background_ogbl10k
+      - frontier_event_b50_ogbl10k
+    output_subdir: analysis/serving_frontier
+    tags: [pilot, frontier, analysis, cpu, machine:cpu]
+    ram_gib: 2
+    ram_hard_gib: 4

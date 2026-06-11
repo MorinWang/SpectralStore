@@ -1,0 +1,86 @@
+output_dir: experiments/runs/manual/exp7/ablation_main
+random_seed: 2026
+seeds: [2026, 2027, 2028]
+
+datasets:
+  - name: synthetic_attack
+    kind: synthetic_attack
+    tier: main
+    num_nodes: 800
+    num_steps: 20
+    num_communities: 5
+    p_in: 0.25
+    p_out: 0.04
+    temporal_jitter: 0.08
+    attack_kind: sparse_spike
+    attack_fraction: 0.002
+    outlier_weight: 4.0
+    corruption_magnitude: 4.0
+    directed: true
+    workload:
+      num_q3: 120
+      num_communities: 5
+
+  - name: bitcoin_otc
+    kind: bitcoin_otc
+    tier: main
+    raw_path: data/raw/soc-sign-bitcoinotc.csv.gz
+    max_nodes: 1000
+    normalize_ratings: true
+    workload:
+      num_q3: 0
+
+  - name: bitcoin_alpha
+    kind: bitcoin_alpha
+    tier: main
+    raw_path: data/raw/soc-sign-bitcoinalpha.csv.gz
+    max_nodes: 1000
+    normalize_ratings: true
+    workload:
+      num_q3: 0
+
+  - name: ogbl_collab
+    kind: ogbl_collab
+    tier: main
+    ogb_root: data/ogb
+    max_nodes: 3000
+    compressor:
+      rank: 5
+    workload:
+      num_q3: 0
+
+variants:
+  - full_system
+  - no_index
+  - no_materialized_top_l
+  - no_residual_layer
+  - no_residual_rerank
+  - symmetric_backbone
+
+compressor:
+  rank: 8
+  random_seed: 2026
+  robust_iterations: 2
+  residual_threshold_mode: quantile
+  residual_quantile: 0.997
+  residual_threshold_scale: 1.0
+  residual_storage_format: temporal_coo
+  storage_gate_action: diagnostic
+  max_sparse_ratio: 1.0
+  factor_storage_dtype_bytes: 4
+  rank_selection_mode: fixed
+
+workload:
+  num_q1: 1000
+  num_q2: 300
+  num_q3: 0
+  num_q4: 300
+  q2_k: 10
+  q4_window: 5
+  q5_threshold: 0.0
+
+query:
+  residual_rerank_multiplier: 4
+
+materialized_index:
+  top_l: 10

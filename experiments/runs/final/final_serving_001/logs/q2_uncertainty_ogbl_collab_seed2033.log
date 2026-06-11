@@ -1,0 +1,6 @@
+$ /root/miniconda3/bin/python -u scripts/exp3/run_query_benchmark.py --config experiments/configs/exp3/query_benchmark_ogbl_collab.yaml --out-dir experiments/runs/final/final_serving_001/cpu/exp3/q2_uncertainty/ogbl_collab/seed2033 --save-q2-latency-samples --inherit-compressor-seed --set random_seed=2033 --set materialized_index.top_l=10 --set workload.num_q1=0 --set workload.num_q2=1000 --set workload.num_q3=0 --set workload.num_q4=0 --set query_paths.q1=[] --set query_paths.q2=[scan_factor_only,exact_index,materialized_index] --set query_paths.q4=[] --set timing.q2_batch_warmup_runs=3 --set timing.q2_batch_repeats=50
+
+[exp3, method=spectralstore_unified] done in 137.09s
+wrote experiments/runs/final/final_serving_001/cpu/exp3/q2_uncertainty/ogbl_collab/seed2033/query_records.csv
+wrote experiments/runs/final/final_serving_001/cpu/exp3/q2_uncertainty/ogbl_collab/seed2033/summary.csv
+wrote experiments/runs/final/final_serving_001/cpu/exp3/q2_uncertainty/ogbl_collab/seed2033/q2_latency_samples.csv

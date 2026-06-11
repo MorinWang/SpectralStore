@@ -1,0 +1,4 @@
+num_nodes,method,path,num_seeds,q2_recall_at_k_mean,q2_recall_at_k_std,q2_factor_fidelity_at_k_mean,q2_factor_fidelity_at_k_std,q2_speedup_vs_scan_mean,q2_speedup_vs_scan_std,q2_speedup_vs_scan_median,mean_latency_ms_mean,mean_latency_ms_std,mean_latency_ms_median,latency_p95_ms_mean,latency_p95_ms_std,latency_p95_ms_median,index_storage_ratio_mean,total_vs_raw_sparse_ratio_mean
+120,raw_sparse,raw_sparse_row_scan,1,1.0,0.0,nan,0.0,1.0,0.0,1.0,0.06702858954668045,0.0,0.06702858954668045,0.16582068055868157,0.0,0.16582068055868157,0.0,1.0
+120,spectralstore_unified,materialized_index,1,0.16,0.0,1.0,0.0,3.606143800549084,0.0,3.606143800549084,0.005020573735237122,0.0,0.005020573735237122,0.005020573735237122,0.0,0.005020573735237122,0.4944579504717953,0.613457497218674
+120,spectralstore_unified,scan_factor_only,1,0.16,0.0,1.0,0.0,1.0,0.0,1.0,0.018104910850524902,0.0,0.018104910850524902,0.02146530896425248,0.0,0.02146530896425248,0.0,0.11899954674687874

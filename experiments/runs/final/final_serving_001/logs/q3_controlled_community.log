@@ -1,0 +1,14 @@
+$ python scripts/exp3/run_q3_q4_index_scaling.py --config experiments/configs/exp3/q3_q4_index_scaling_final.yaml --out-dir experiments/runs/final/final_serving_001/cpu/exp3/q3_controlled_community
+
+[q3/q4 index scaling] seed=2026 n=1000 done
+[q3/q4 index scaling] seed=2026 n=2000 done
+[q3/q4 index scaling] seed=2026 n=5000 done
+[q3/q4 index scaling] seed=2027 n=1000 done
+[q3/q4 index scaling] seed=2027 n=2000 done
+[q3/q4 index scaling] seed=2027 n=5000 done
+[q3/q4 index scaling] seed=2028 n=1000 done
+[q3/q4 index scaling] seed=2028 n=2000 done
+[q3/q4 index scaling] seed=2028 n=5000 done
+wrote experiments/runs/final/final_serving_001/cpu/exp3/q3_controlled_community/q3_q4_index_scaling.csv
+wrote experiments/runs/final/final_serving_001/cpu/exp3/q3_controlled_community/q3_q4_index_scaling_aggregate.csv
+wrote experiments/runs/final/final_serving_001/cpu/exp3/q3_controlled_community/summary.md

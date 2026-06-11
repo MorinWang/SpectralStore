@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Event-sensitive serving endpoints.}
+\label{tab:frontier-event-main}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Path & Latency (ms) & Evt. agr. & Role \\
+\midrule
+Factor scan & 0.072 & 0.847 & background path \\
+Materialized Top-L=10 & 0.0051 & 0.847 & background endpoint \\
+\rowcolor{black!8}
+Exact + residual rerank & 2.536 & 0.996 & event endpoint \\
+Full residual scan & 34.399 & 1.000 & oracle \\
+\bottomrule
+\end{tabular}
+\end{table}

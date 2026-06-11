@@ -1,0 +1,9 @@
+output_dir: experiments/runs/manual/exp3/query_topl_sweep_smoke
+base_config: experiments/configs/smoke/exp3/query_index_scaling_topl_smoke.yaml
+
+sweep:
+  top_l_values:
+    - 5
+    - 10
+
+scaling_overrides: []

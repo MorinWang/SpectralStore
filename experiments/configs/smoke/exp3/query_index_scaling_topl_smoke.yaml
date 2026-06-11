@@ -1,0 +1,20 @@
+output_dir: experiments/runs/manual/exp3/query_index_scaling_topl_smoke
+base_config: experiments/configs/smoke/exp3/query_index_scaling_topl_smoke_base.yaml
+random_seed: 2026
+
+scaling:
+  seeds: [2026]
+  num_nodes: [120]
+  num_steps: 5
+  num_communities: 3
+  num_q2: 20
+  q2_k: 10
+  rank: 3
+  robust_iterations: 1
+  residual_rerank_multiplier: 2
+  materialized_top_l: 10
+
+run:
+  include_methods:
+    - spectralstore_unified
+  keep_full_outputs: true

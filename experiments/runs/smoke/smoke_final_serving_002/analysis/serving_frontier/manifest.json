@@ -1,0 +1,20 @@
+{
+  "background_run": "experiments/runs/smoke/smoke_final_serving_002/cpu/frontier/background_ogbl10k",
+  "event_runs": [
+    "experiments/runs/smoke/smoke_final_serving_002/cpu/frontier/event_b50_ogbl10k"
+  ],
+  "budgets": [
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0
+  ],
+  "background_min_factor_agreement": 0.99,
+  "event_min_agreement": 0.8,
+  "background_q2_k": 10,
+  "event_q2_k_values": [
+    10
+  ]
+}

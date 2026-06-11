@@ -1,0 +1,12 @@
+output_dir: experiments/runs/manual/exp3/query_topl_sweep_must
+base_config: experiments/configs/exp3/query_index_scaling_topl_final.yaml
+
+sweep:
+  top_l_values:
+    - 5
+    - 10
+    - 20
+    - 40
+    - 80
+
+scaling_overrides: []

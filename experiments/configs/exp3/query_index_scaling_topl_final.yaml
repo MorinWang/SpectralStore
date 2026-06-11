@@ -1,0 +1,20 @@
+output_dir: experiments/runs/manual/exp3/query_index_scaling_topl_final
+base_config: experiments/configs/exp3/query_index_scaling_topl_final_base.yaml
+random_seed: 2026
+
+scaling:
+  seeds: [2026, 2027, 2028]
+  num_nodes: [1000, 2000, 5000]
+  num_steps: 20
+  num_communities: 4
+  num_q2: 1000
+  q2_k: 10
+  rank: 8
+  robust_iterations: 1
+  residual_rerank_multiplier: 6
+  materialized_top_l: 10
+
+run:
+  include_methods:
+    - spectralstore_unified
+  keep_full_outputs: true

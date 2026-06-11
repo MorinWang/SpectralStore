@@ -1,0 +1,6 @@
+$ python scripts/analysis/build_final_serving_package.py --run-root experiments/runs/smoke/smoke_final_serving_002 --out-dir experiments/artifact_package_smoke/smoke_final_serving_002 --paper-out-dir experiments/paper_package_smoke/smoke_final_serving_002
+
+scripts/analysis/build_final_artifact_package.py:300: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  fig.tight_layout()
+wrote experiments/artifact_package_smoke/smoke_final_serving_002
+wrote experiments/paper_package_smoke/smoke_final_serving_002

@@ -1,0 +1,7 @@
+budget_raw_sparse_ratio,selected_path,mean_latency_ms,latency_p95_ms,q2_event_fidelity_at_k,total_vs_raw_sparse_ratio,index_build_seconds,break_even_queries
+1.0,none,,,,,,
+2.0,none,,,,,,
+5.0,none,,,,,,
+10.0,none,,,,,,
+20.0,none,,,,,,
+50.0,scan_factor_only,0.0715918503701686,0.0630205497145652,0.8465,46.03658838905216,0.0,

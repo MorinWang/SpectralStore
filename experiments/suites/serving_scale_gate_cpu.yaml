@@ -1,0 +1,36 @@
+name: serving_scale_gate_cpu
+output_root: experiments/runs/pilot
+python: python
+
+tasks:
+  - id: scale_gate_ogbl10k
+    script: scripts/exp3/run_query_benchmark.py
+    config: experiments/configs/pilot/serving_frontier_background_ogbl10k.yaml
+    output_subdir: cpu/scale_gate/ogbl10k
+    tags: [pilot, scale, gate, cpu, machine:cpu, needs:ogb]
+    ram_gib: 200
+    ram_hard_gib: 256
+    set:
+      - dataset.max_nodes=10000
+      - query_paths.q2=[scan_factor_only,exact_index]
+      - baselines.include_raw_materialized_top10=false
+      - workload.num_q2=20
+      - timing.q2_batch_warmup_runs=1
+      - timing.q2_batch_repeats=1
+    args: [--inherit-compressor-seed]
+
+  - id: scale_gate_ogbl25k
+    script: scripts/exp3/run_query_benchmark.py
+    config: experiments/configs/pilot/serving_frontier_background_ogbl10k.yaml
+    output_subdir: cpu/scale_gate/ogbl25k
+    tags: [pilot, scale, gate, cpu, machine:cpu, needs:ogb]
+    ram_gib: 360
+    ram_hard_gib: 430
+    set:
+      - dataset.max_nodes=25000
+      - query_paths.q2=[scan_factor_only,exact_index]
+      - baselines.include_raw_materialized_top10=false
+      - workload.num_q2=20
+      - timing.q2_batch_warmup_runs=1
+      - timing.q2_batch_repeats=1
+    args: [--inherit-compressor-seed]

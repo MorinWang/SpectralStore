@@ -1,0 +1,6 @@
+$ python scripts/exp3/run_query_benchmark.py --config experiments/configs/exp3/query_benchmark_ogbl_collab.yaml --out-dir experiments/runs/smoke/smoke_final_serving_002/cpu/exp3/q2_serving/ogbl_collab --set random_seed=2026 --set dataset.max_nodes=120 --set compressor.rank=3 --set compressor.robust_iterations=1 --set baselines.include_raw_materialized_top10=true --set materialized_index.top_l=10 --set workload.num_q1=0 --set workload.num_q2=20 --set workload.num_q3=0 --set workload.num_q4=0 --set 'query_paths.q1=[]' --set 'query_paths.q2=[raw_materialized_top10,scan_factor_only,exact_index,materialized_index]' --set 'query_paths.q4=[]' --set timing.q2_batch_warmup_runs=1 --set timing.q2_batch_repeats=1 --save-q2-latency-samples --inherit-compressor-seed
+
+[exp3, method=spectralstore_unified] done in 0.18s
+wrote experiments/runs/smoke/smoke_final_serving_002/cpu/exp3/q2_serving/ogbl_collab/query_records.csv
+wrote experiments/runs/smoke/smoke_final_serving_002/cpu/exp3/q2_serving/ogbl_collab/summary.csv
+wrote experiments/runs/smoke/smoke_final_serving_002/cpu/exp3/q2_serving/ogbl_collab/q2_latency_samples.csv

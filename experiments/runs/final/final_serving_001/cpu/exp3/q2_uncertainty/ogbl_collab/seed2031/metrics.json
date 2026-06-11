@@ -1,0 +1,142 @@
+{
+  "config": {
+    "output_dir": "experiments/runs/manual/exp3/query_benchmark_ogbl_collab",
+    "random_seed": 2031,
+    "methods": [
+      "spectralstore_unified"
+    ],
+    "dataset": {
+      "kind": "ogbl_collab",
+      "max_nodes": 3000,
+      "ogb_root": "data/ogb"
+    },
+    "compressor": {
+      "rank": 5,
+      "robust_iterations": 1
+    },
+    "query_paths": {
+      "q1": [],
+      "q2": [
+        "scan_factor_only",
+        "exact_index",
+        "materialized_index"
+      ],
+      "q4": []
+    },
+    "workload": {
+      "num_q1": 0,
+      "num_q2": 1000,
+      "q2_k": 10,
+      "num_q3": 0,
+      "num_q4": 0,
+      "q4_window": 5
+    },
+    "baselines": {
+      "include_raw_sparse": true,
+      "include_raw_materialized_top10": false
+    },
+    "ann_index": {
+      "projection_dim": 4,
+      "candidate_multiplier": 6
+    },
+    "pq_index": {
+      "num_subspaces": 2,
+      "codewords_per_subspace": 16
+    },
+    "candidate_multiplier": 4,
+    "materialized_index": {
+      "top_l": 10
+    },
+    "ivfpq_index": {
+      "nlist": 32,
+      "nprobe": 4
+    },
+    "external_ann_index": {
+      "backend": "numpy"
+    },
+    "timing": {
+      "q2_batch_warmup_runs": 3,
+      "q2_batch_repeats": 50
+    }
+  },
+  "num_rows": 8,
+  "queries": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5"
+  ],
+  "methods": [
+    "raw_sparse",
+    "spectralstore_unified"
+  ],
+  "best_latency_by_query": {
+    "Q2": {
+      "method": "spectralstore_unified",
+      "path": "materialized_index",
+      "mean_latency_ms": 0.005052972584962845,
+      "latency_p95_ms": 0.005694179423153399
+    },
+    "Q5": {
+      "method": "spectralstore_unified",
+      "path": "residual_threshold_0",
+      "mean_latency_ms": 1883.482990963828,
+      "latency_p95_ms": 3339.04779870063
+    }
+  },
+  "q2_paths": [
+    {
+      "method": "raw_sparse",
+      "path": "raw_sparse_row_scan",
+      "mean_latency_ms": 0.19212666153907776,
+      "latency_p95_ms": 0.19664019346237183,
+      "q2_recall_at_k": 1.0,
+      "q2_factor_fidelity_at_k": NaN,
+      "q2_event_fidelity_at_k": NaN,
+      "q2_speedup_vs_scan": 1.0,
+      "index_build_seconds": 0.0,
+      "index_bytes": 0,
+      "index_storage_ratio": 0.0
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "scan_factor_only",
+      "mean_latency_ms": 0.029692966490983963,
+      "latency_p95_ms": 0.02929884940385818,
+      "q2_recall_at_k": 0.019,
+      "q2_factor_fidelity_at_k": 1.0,
+      "q2_event_fidelity_at_k": NaN,
+      "q2_speedup_vs_scan": 1.0,
+      "index_build_seconds": 0.0,
+      "index_bytes": 0,
+      "index_storage_ratio": 0.0
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "exact_index",
+      "mean_latency_ms": 0.02198242023587227,
+      "latency_p95_ms": 0.027895739302039143,
+      "q2_recall_at_k": 0.019,
+      "q2_factor_fidelity_at_k": 1.0,
+      "q2_event_fidelity_at_k": NaN,
+      "q2_speedup_vs_scan": 1.3507596603275354,
+      "index_build_seconds": 3.207102417945862e-05,
+      "index_bytes": 120000,
+      "index_storage_ratio": 0.06033983394477698
+    },
+    {
+      "method": "spectralstore_unified",
+      "path": "materialized_index",
+      "mean_latency_ms": 0.005052972584962845,
+      "latency_p95_ms": 0.005694179423153399,
+      "q2_recall_at_k": 0.019,
+      "q2_factor_fidelity_at_k": 1.0,
+      "q2_event_fidelity_at_k": NaN,
+      "q2_speedup_vs_scan": 5.876336352852446,
+      "index_build_seconds": 5.842569030821323,
+      "index_bytes": 10080000,
+      "index_storage_ratio": 5.068546051361267
+    }
+  ]
+}

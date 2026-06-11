@@ -1,0 +1,53 @@
+output_dir: experiments/runs/manual/exp3/query_benchmark_ogbl_collab
+random_seed: 2026
+methods:
+  - spectralstore_unified
+dataset:
+  kind: ogbl_collab
+  max_nodes: 3000
+  ogb_root: data/ogb
+compressor:
+  rank: 5
+  robust_iterations: 1
+query_paths:
+  q1:
+    - factor_only
+    - factor_residual
+  q2:
+    - scan_factor_only
+    - exact_index
+    - ann_index
+    - pq_index
+    - ivfpq_index
+    - materialized_index
+    - exact_index_residual_rerank
+  q4:
+    - factor_only
+    - factor_residual
+workload:
+  num_q1: 1000
+  num_q2: 300
+  q2_k: 10
+  num_q3: 0
+  num_q4: 300
+  q4_window: 5
+baselines:
+  include_raw_sparse: true
+  include_raw_materialized_top10: false
+ann_index:
+  projection_dim: 4
+  candidate_multiplier: 6
+pq_index:
+  num_subspaces: 2
+  codewords_per_subspace: 16
+candidate_multiplier: 4
+materialized_index:
+  top_l: 10
+ivfpq_index:
+  nlist: 32
+  nprobe: 4
+external_ann_index:
+  backend: numpy
+timing:
+  q2_batch_warmup_runs: 1
+  q2_batch_repeats: 3

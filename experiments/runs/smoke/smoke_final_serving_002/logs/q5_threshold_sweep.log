@@ -1,0 +1,6 @@
+$ python scripts/exp4_v2/run_residual_query_robustness.py --config experiments/configs/smoke/exp4_v2/q5_threshold_sweep_smoke.yaml --out-dir experiments/runs/smoke/smoke_final_serving_002/cpu/exp4_v2/q5_threshold_sweep
+
+[Exp4_v2, sparse_spike, eps=0.0020, method=spectralstore_unified, repeat=1/1] thresholds=2 done in 0.0s
+[Exp4_v2, targeted_cross_community, eps=0.0020, method=spectralstore_unified, repeat=1/1] thresholds=2 done in 0.0s
+wrote experiments/runs/smoke/smoke_final_serving_002/cpu/exp4_v2/q5_threshold_sweep/raw_records.csv
+wrote experiments/runs/smoke/smoke_final_serving_002/cpu/exp4_v2/q5_threshold_sweep/summary.csv

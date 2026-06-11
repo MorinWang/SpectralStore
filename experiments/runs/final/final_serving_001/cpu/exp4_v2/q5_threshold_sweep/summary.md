@@ -1,0 +1,112 @@
+# Exp4_v2 Query Semantics Summary
+
+- Purpose: evaluate residuals as event/anomaly layers rather than clean corrections.
+- Normal/background queries use the clean expected graph as truth and prefer factor-only paths.
+- Observed/event queries use the attacked observed graph as truth and prefer factor+residual paths.
+- Anomaly queries use attack edges as truth and prefer residual-only or Q5 paths.
+
+## Semantic Metrics
+
+- `block_sparse_spike` eps=0.0010, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0133/4.0080, observed Q1 factor/residual=4.0067/0.0000, residual F1=0.4994, Q5 F1=0.4994, sparse ratio=0.0656
+- `block_sparse_spike` eps=0.0010, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0133/4.0080, observed Q1 factor/residual=4.0067/0.0000, residual F1=0.4994, Q5 F1=0.4994, sparse ratio=0.0656
+- `block_sparse_spike` eps=0.0010, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0133/4.0080, observed Q1 factor/residual=4.0067/0.0000, residual F1=0.4994, Q5 F1=0.9716, sparse ratio=0.0656
+- `block_sparse_spike` eps=0.0010, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0133/4.0080, observed Q1 factor/residual=4.0067/0.0000, residual F1=0.4994, Q5 F1=1.0000, sparse ratio=0.0656
+- `block_sparse_spike` eps=0.0010, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0133/4.0080, observed Q1 factor/residual=4.0067/0.0000, residual F1=0.4994, Q5 F1=1.0000, sparse ratio=0.0656
+- `block_sparse_spike` eps=0.0010, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0133/4.0080, observed Q1 factor/residual=4.0067/0.0000, residual F1=0.4994, Q5 F1=0.1509, sparse ratio=0.0656
+- `block_sparse_spike` eps=0.0020, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0127/4.0101, observed Q1 factor/residual=4.0090/0.0000, residual F1=0.7992, Q5 F1=0.7992, sparse ratio=0.0649
+- `block_sparse_spike` eps=0.0020, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0127/4.0101, observed Q1 factor/residual=4.0090/0.0000, residual F1=0.7992, Q5 F1=0.7992, sparse ratio=0.0649
+- `block_sparse_spike` eps=0.0020, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0127/4.0101, observed Q1 factor/residual=4.0090/0.0000, residual F1=0.7992, Q5 F1=0.9962, sparse ratio=0.0649
+- `block_sparse_spike` eps=0.0020, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0127/4.0101, observed Q1 factor/residual=4.0090/0.0000, residual F1=0.7992, Q5 F1=1.0000, sparse ratio=0.0649
+- `block_sparse_spike` eps=0.0020, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0127/4.0101, observed Q1 factor/residual=4.0090/0.0000, residual F1=0.7992, Q5 F1=1.0000, sparse ratio=0.0649
+- `block_sparse_spike` eps=0.0020, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0127/4.0101, observed Q1 factor/residual=4.0090/0.0000, residual F1=0.7992, Q5 F1=0.1514, sparse ratio=0.0649
+- `block_sparse_spike` eps=0.0050, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0949/3.1589, observed Q1 factor/residual=3.9502/2.3891, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `block_sparse_spike` eps=0.0050, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0949/3.1589, observed Q1 factor/residual=3.9502/2.3891, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `block_sparse_spike` eps=0.0050, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0949/3.1589, observed Q1 factor/residual=3.9502/2.3891, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `block_sparse_spike` eps=0.0050, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0949/3.1589, observed Q1 factor/residual=3.9502/2.3891, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `block_sparse_spike` eps=0.0050, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0949/3.1589, observed Q1 factor/residual=3.9502/2.3891, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `block_sparse_spike` eps=0.0050, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0949/3.1589, observed Q1 factor/residual=3.9502/2.3891, residual F1=0.7506, Q5 F1=0.1507, sparse ratio=0.0628
+- `block_sparse_spike` eps=0.0100, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.2114/2.3153, observed Q1 factor/residual=3.8437/3.0999, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `block_sparse_spike` eps=0.0100, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.2114/2.3153, observed Q1 factor/residual=3.8437/3.0999, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `block_sparse_spike` eps=0.0100, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.2114/2.3153, observed Q1 factor/residual=3.8437/3.0999, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `block_sparse_spike` eps=0.0100, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.2114/2.3153, observed Q1 factor/residual=3.8437/3.0999, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `block_sparse_spike` eps=0.0100, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.2114/2.3153, observed Q1 factor/residual=3.8437/3.0999, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `block_sparse_spike` eps=0.0100, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.2114/2.3153, observed Q1 factor/residual=3.8437/3.0999, residual F1=0.4620, Q5 F1=0.1654, sparse ratio=0.0597
+- `signed_spike` eps=0.0010, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/4.0097, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=0.4994, sparse ratio=0.0656
+- `signed_spike` eps=0.0010, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/4.0097, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=0.4994, sparse ratio=0.0656
+- `signed_spike` eps=0.0010, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/4.0097, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=0.9499, sparse ratio=0.0656
+- `signed_spike` eps=0.0010, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/4.0097, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=1.0000, sparse ratio=0.0656
+- `signed_spike` eps=0.0010, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/4.0097, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=1.0000, sparse ratio=0.0656
+- `signed_spike` eps=0.0010, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/4.0097, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=0.6662, sparse ratio=0.0656
+- `signed_spike` eps=0.0020, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0131/4.0089, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=0.7992, sparse ratio=0.0649
+- `signed_spike` eps=0.0020, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0131/4.0089, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=0.7992, sparse ratio=0.0649
+- `signed_spike` eps=0.0020, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0131/4.0089, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=0.9939, sparse ratio=0.0649
+- `signed_spike` eps=0.0020, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0131/4.0089, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=1.0000, sparse ratio=0.0649
+- `signed_spike` eps=0.0020, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0131/4.0089, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=1.0000, sparse ratio=0.0649
+- `signed_spike` eps=0.0020, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0131/4.0089, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=0.6669, sparse ratio=0.0649
+- `signed_spike` eps=0.0050, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0172/3.1871, observed Q1 factor/residual=4.0062/2.4225, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `signed_spike` eps=0.0050, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0172/3.1871, observed Q1 factor/residual=4.0062/2.4225, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `signed_spike` eps=0.0050, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0172/3.1871, observed Q1 factor/residual=4.0062/2.4225, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `signed_spike` eps=0.0050, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0172/3.1871, observed Q1 factor/residual=4.0062/2.4225, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `signed_spike` eps=0.0050, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0172/3.1871, observed Q1 factor/residual=4.0062/2.4225, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `signed_spike` eps=0.0050, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0172/3.1871, observed Q1 factor/residual=4.0062/2.4225, residual F1=0.7506, Q5 F1=0.6659, sparse ratio=0.0628
+- `signed_spike` eps=0.0100, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0249/2.3070, observed Q1 factor/residual=4.0041/3.2672, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `signed_spike` eps=0.0100, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0249/2.3070, observed Q1 factor/residual=4.0041/3.2672, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `signed_spike` eps=0.0100, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0249/2.3070, observed Q1 factor/residual=4.0041/3.2672, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `signed_spike` eps=0.0100, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0249/2.3070, observed Q1 factor/residual=4.0041/3.2672, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `signed_spike` eps=0.0100, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0249/2.3070, observed Q1 factor/residual=4.0041/3.2672, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `signed_spike` eps=0.0100, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0249/2.3070, observed Q1 factor/residual=4.0041/3.2672, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `sparse_spike` eps=0.0010, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/4.0072, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=0.4994, sparse ratio=0.0656
+- `sparse_spike` eps=0.0010, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/4.0072, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=0.4994, sparse ratio=0.0656
+- `sparse_spike` eps=0.0010, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/4.0072, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=0.9496, sparse ratio=0.0656
+- `sparse_spike` eps=0.0010, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/4.0072, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=1.0000, sparse ratio=0.0656
+- `sparse_spike` eps=0.0010, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/4.0072, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=1.0000, sparse ratio=0.0656
+- `sparse_spike` eps=0.0010, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/4.0072, observed Q1 factor/residual=4.0080/0.0000, residual F1=0.4994, Q5 F1=0.1524, sparse ratio=0.0656
+- `sparse_spike` eps=0.0020, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0128/4.0076, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=0.7992, sparse ratio=0.0649
+- `sparse_spike` eps=0.0020, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0128/4.0076, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=0.7992, sparse ratio=0.0649
+- `sparse_spike` eps=0.0020, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0128/4.0076, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=0.9933, sparse ratio=0.0649
+- `sparse_spike` eps=0.0020, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0128/4.0076, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=1.0000, sparse ratio=0.0649
+- `sparse_spike` eps=0.0020, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0128/4.0076, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=1.0000, sparse ratio=0.0649
+- `sparse_spike` eps=0.0020, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0128/4.0076, observed Q1 factor/residual=4.0081/0.0000, residual F1=0.7992, Q5 F1=0.1508, sparse ratio=0.0649
+- `sparse_spike` eps=0.0050, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0226/3.1708, observed Q1 factor/residual=3.9980/2.4367, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `sparse_spike` eps=0.0050, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0226/3.1708, observed Q1 factor/residual=3.9980/2.4367, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `sparse_spike` eps=0.0050, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0226/3.1708, observed Q1 factor/residual=3.9980/2.4367, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `sparse_spike` eps=0.0050, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0226/3.1708, observed Q1 factor/residual=3.9980/2.4367, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `sparse_spike` eps=0.0050, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0226/3.1708, observed Q1 factor/residual=3.9980/2.4367, residual F1=0.7506, Q5 F1=0.7506, sparse ratio=0.0628
+- `sparse_spike` eps=0.0050, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0226/3.1708, observed Q1 factor/residual=3.9980/2.4367, residual F1=0.7506, Q5 F1=0.1532, sparse ratio=0.0628
+- `sparse_spike` eps=0.0100, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0413/2.3113, observed Q1 factor/residual=3.9766/3.2400, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `sparse_spike` eps=0.0100, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0413/2.3113, observed Q1 factor/residual=3.9766/3.2400, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `sparse_spike` eps=0.0100, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0413/2.3113, observed Q1 factor/residual=3.9766/3.2400, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `sparse_spike` eps=0.0100, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0413/2.3113, observed Q1 factor/residual=3.9766/3.2400, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `sparse_spike` eps=0.0100, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0413/2.3113, observed Q1 factor/residual=3.9766/3.2400, residual F1=0.4620, Q5 F1=0.4620, sparse ratio=0.0597
+- `sparse_spike` eps=0.0100, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0413/2.3113, observed Q1 factor/residual=3.9766/3.2400, residual F1=0.4620, Q5 F1=0.1536, sparse ratio=0.0597
+- `targeted_cross_community` eps=0.0010, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0139/0.2916, observed Q1 factor/residual=0.9612/0.9133, residual F1=0.0388, Q5 F1=0.0388, sparse ratio=0.0657
+- `targeted_cross_community` eps=0.0010, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0139/0.2916, observed Q1 factor/residual=0.9612/0.9133, residual F1=0.0388, Q5 F1=0.0388, sparse ratio=0.0657
+- `targeted_cross_community` eps=0.0010, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0139/0.2916, observed Q1 factor/residual=0.9612/0.9133, residual F1=0.0388, Q5 F1=0.0111, sparse ratio=0.0657
+- `targeted_cross_community` eps=0.0010, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0139/0.2916, observed Q1 factor/residual=0.9612/0.9133, residual F1=0.0388, Q5 F1=0.0000, sparse ratio=0.0657
+- `targeted_cross_community` eps=0.0010, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0139/0.2916, observed Q1 factor/residual=0.9612/0.9133, residual F1=0.0388, Q5 F1=0.0000, sparse ratio=0.0657
+- `targeted_cross_community` eps=0.0010, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0139/0.2916, observed Q1 factor/residual=0.9612/0.9133, residual F1=0.0388, Q5 F1=0.0000, sparse ratio=0.0657
+- `targeted_cross_community` eps=0.0020, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/0.2909, observed Q1 factor/residual=0.9603/0.9126, residual F1=0.0637, Q5 F1=0.0637, sparse ratio=0.0651
+- `targeted_cross_community` eps=0.0020, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/0.2909, observed Q1 factor/residual=0.9603/0.9126, residual F1=0.0637, Q5 F1=0.0637, sparse ratio=0.0651
+- `targeted_cross_community` eps=0.0020, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/0.2909, observed Q1 factor/residual=0.9603/0.9126, residual F1=0.0637, Q5 F1=0.0110, sparse ratio=0.0651
+- `targeted_cross_community` eps=0.0020, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/0.2909, observed Q1 factor/residual=0.9603/0.9126, residual F1=0.0637, Q5 F1=0.0000, sparse ratio=0.0651
+- `targeted_cross_community` eps=0.0020, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/0.2909, observed Q1 factor/residual=0.9603/0.9126, residual F1=0.0637, Q5 F1=0.0000, sparse ratio=0.0651
+- `targeted_cross_community` eps=0.0020, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0140/0.2909, observed Q1 factor/residual=0.9603/0.9126, residual F1=0.0637, Q5 F1=0.0000, sparse ratio=0.0651
+- `targeted_cross_community` eps=0.0050, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/0.2778, observed Q1 factor/residual=0.9574/0.9140, residual F1=0.0955, Q5 F1=0.0955, sparse ratio=0.0634
+- `targeted_cross_community` eps=0.0050, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/0.2778, observed Q1 factor/residual=0.9574/0.9140, residual F1=0.0955, Q5 F1=0.0955, sparse ratio=0.0634
+- `targeted_cross_community` eps=0.0050, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/0.2778, observed Q1 factor/residual=0.9574/0.9140, residual F1=0.0955, Q5 F1=0.0102, sparse ratio=0.0634
+- `targeted_cross_community` eps=0.0050, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/0.2778, observed Q1 factor/residual=0.9574/0.9140, residual F1=0.0955, Q5 F1=0.0000, sparse ratio=0.0634
+- `targeted_cross_community` eps=0.0050, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/0.2778, observed Q1 factor/residual=0.9574/0.9140, residual F1=0.0955, Q5 F1=0.0000, sparse ratio=0.0634
+- `targeted_cross_community` eps=0.0050, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0146/0.2778, observed Q1 factor/residual=0.9574/0.9140, residual F1=0.0955, Q5 F1=0.0000, sparse ratio=0.0634
+- `targeted_cross_community` eps=0.0100, tau=0.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0165/0.2655, observed Q1 factor/residual=0.9526/0.9131, residual F1=0.1108, Q5 F1=0.1108, sparse ratio=0.0607
+- `targeted_cross_community` eps=0.0100, tau=0.5000, `spectralstore_unified`: clean Q1 factor/residual=0.0165/0.2655, observed Q1 factor/residual=0.9526/0.9131, residual F1=0.1108, Q5 F1=0.1108, sparse ratio=0.0607
+- `targeted_cross_community` eps=0.0100, tau=1.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0165/0.2655, observed Q1 factor/residual=0.9526/0.9131, residual F1=0.1108, Q5 F1=0.0066, sparse ratio=0.0607
+- `targeted_cross_community` eps=0.0100, tau=2.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0165/0.2655, observed Q1 factor/residual=0.9526/0.9131, residual F1=0.1108, Q5 F1=0.0000, sparse ratio=0.0607
+- `targeted_cross_community` eps=0.0100, tau=3.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0165/0.2655, observed Q1 factor/residual=0.9526/0.9131, residual F1=0.1108, Q5 F1=0.0000, sparse ratio=0.0607
+- `targeted_cross_community` eps=0.0100, tau=4.0000, `spectralstore_unified`: clean Q1 factor/residual=0.0165/0.2655, observed Q1 factor/residual=0.9526/0.9131, residual F1=0.1108, Q5 F1=0.0000, sparse ratio=0.0607
+
+## Interpretation
+
+- If factor+residual is worse against clean truth, this indicates that residuals reintroduce observed events.
+- If factor+residual is better against observed truth, residuals are useful for observed/event query paths.
+- If residual or Q5 paths have F1 signal on attack edges, residual-only paths can support anomaly queries.
+- `q1_attack_*` and `q4_attack_*` fields are retained only as compatibility aliases.
